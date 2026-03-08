@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+  <h2>Register</h2>
+  <input type="text" id="name" placeholder="Name">
+  <input type="email" id="email" placeholder="Email">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="registerUser()">Register</button>
+
+  <br><br>
+  <a href="login.html">Already have an account? Login</a>
+</div>
+
+<script>
+  function registerUser() {
+      let name = document.getElementById("name").value;
+      let email = document.getElementById("email").value;
+      let password = document.getElementById("password").value;
+
+      if (name == "" || email == "" || password == "") {
+          alert("Please fill all fields");
+          return;
+      }
+
+      // Store user data in localStorage
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      users.push({
+          name: name,
+          email: email,
+          password: password
+      });
+
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Registration Successful!");
+
+      // Reset fields after successful registration
+      document.getElementById("name").value = "";
+      document.getElementById("email").value = "";
+      document.getElementById("password").value = "";
+  }
+</script>
+
+</body>
+</html>
